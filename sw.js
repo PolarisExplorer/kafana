@@ -1,5 +1,5 @@
 // Rad bez interneta: prvo mreža (da nova verzija odmah stigne), pa sačuvana kopija.
-const NAME = 'kafana-1';
+const NAME = 'kafana-2';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Kavoon&family=Signika:wght@500;700&display=swap';
 async function fonts(c) {
