@@ -1,6 +1,6 @@
 // Rad bez interneta: prvo mreža (da nova verzija odmah stigne), pa sačuvana kopija.
-const NAME = 'kafana-2';
-const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const NAME = 'kafana-3';
+const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'slike0.webp?v=3', 'slike1.webp?v=3', 'slike2.webp?v=3', 'slike3.webp?v=3'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Kavoon&family=Signika:wght@500;700&display=swap';
 async function fonts(c) {
   const res = await fetch(FONTS), css = await res.clone().text();
@@ -22,7 +22,9 @@ const kept = r => caches.open(NAME).then(c => c.match(r, { ignoreVary: true, ign
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
-  if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
+  // slike su velike i menjaju se samo sa brojem verzije: prvo sačuvana kopija, bez roka
+  const sl = u.origin === location.origin && u.pathname.endsWith('.webp');
+  if (sl || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
     e.respondWith(kept(r).then(k => k || fetch(r).then(x => {
       if (x.ok) { const c = x.clone(); e.waitUntil(caches.open(NAME).then(q => q.put(r, c))); }
       return x;
